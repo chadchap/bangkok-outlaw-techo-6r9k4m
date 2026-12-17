@@ -1143,7 +1143,8 @@
       { label: "D1 交通", blockId: "d1_transport", tab: "day1" },
       { label: "D2 派對", blockId: "d2_party", tab: "day2" },
       { label: "D2 交通", blockId: "d2_transport", tab: "day2" },
-      { label: "D3 走廊", blockId: "d3_corridor", tab: "day3" },
+      { label: "D3 晚餐", blockId: "d3_dinner", tab: "day3" },
+      { label: "D3 夜場", blockId: "d3_corridor", tab: "day3" },
       { label: "D3 交通", blockId: "d3_transport", tab: "day3" },
       { label: "D4 機場車", blockId: "d4_transport", tab: "day4" }
     ];

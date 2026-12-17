@@ -23,7 +23,7 @@ window.FIREBASE_CONFIG = {
 
 window.TRIP_DATA = {
   meta: {
-    version: "BUILD v1.3 · BKK OUTLAW",
+    version: "BUILD v1.3.1 · BKK OUTLAW",
     titleEn: "BANGKOK OUTLAW",
     titleZh: "1/11–1/14 曼谷十虎行動手冊",
     subtitle: "4D3N TACTICAL FRONTIER DOSSIER · 10 BROTHERS",
@@ -419,20 +419,138 @@ window.TRIP_DATA = {
       dayNum: 3,
       code: "DAY 3",
       date: "1/13（星期三）",
-      theme: "Alco 中午會合十虎齊腳 → 順路走廊三選一",
+      theme: "Alco 中午會合十虎齊腳 → 24 BLVD 晚餐 → 六選一終極夜",
       icon: "saloon",
-      summaryTag: "1/13 中午起十人齊腳 · 揀邊條走廊即鎖定整晚動線",
+      summaryTag: "1/13 中午起十人齊腳 · 24 BLVD 推介晚餐＋6 大夜場方案任投",
       blocks: [
+        {
+          id: "d3_dinner",
+          dayNum: 3,
+          time: "19:00",
+          title: "Day 3 晚餐推介（二選一投票 · 十虎齊腳）",
+          icon: "stetson",
+          type: "poll",
+          mode: "single",
+          subtitle: "主推 Sukhumvit 24 巷最火 24 BLVD（食完可零車程直上樓上 Clubbing），或按中選夜場順路開餐",
+          options: [
+            {
+              id: "d3_din_24blvd",
+              name: "24 BLVD（Sukhumvit Soi 24 · 本日強烈推介）",
+              tag: "多國菜庭園＋DJ 暖場",
+              isRecommended: true,
+              rating: "4.6",
+              hours: "07:00–02:00（晚市 18:00–01:30）",
+              phone: "02 260 8000（The Davis）",
+              address: "88/2, 88/9 Sukhumvit Soi 24, Khlong Toei, Bangkok 10110",
+              mapUrl: "https://maps.google.com/?q=24+BLVD+Sukhumvit+24+Bangkok",
+              budgetThb: [1200, 2500],
+              budgetUnit: "人均預算",
+              bestTime: "19:00–21:30（20:00 起現場 DJ 暖場，氣氛由 Chill 慢慢升溫至派對模式，10 人建議預訂大檯）",
+              trafficTip: "由 Thonglor 搭 BTS 1 個站到 Phrom Phong 或搭車約 8–10 分鐘即達；食完行上 2 樓就係 Upper House、行 1 分鐘到 BACCARAT，完全零轉場塞車",
+              features: "2025–2026 曼谷最紅歐陸式露天餐飲聚腳點，集合日、泰、西班牙、韓、意式多間人氣餐廳＋Wine on Tap 酒吧＋TrackMan 高爾夫 KTV 房",
+              mustTry: "Hone 炭火串燒與和牛牛舌意粉、Not in Bangkok 鑊氣泰菜、Beso Beso 西班牙火腿與 Tacos、PICHÉ Wine on Tap",
+              revolverScores: [
+                { label: "服務", score: 4 },
+                { label: "硬件", score: 5 },
+                { label: "性價比", score: 4 },
+                { label: "順路度", score: 5 },
+                { label: "食物", score: 5 }
+              ],
+              reviewSummary: "Sukhumvit 24 巷超人氣露天潮流聚腳點，10 位兄弟坐埋一張大檯可以橫掃日泰西韓多國菜，晚上 8 點有 DJ 暖場兼靚女雲集，食完直接上 2 樓 Clubbing 無縫接軌。"
+            },
+            {
+              id: "d3_din_corridor",
+              name: "按中選夜場走廊順路開餐（Pracha Uthit / Thonglor / 大本營外燴）",
+              tag: "配合夜場動線",
+              budgetThb: [1000, 2200],
+              budgetUnit: "人均參考",
+              desc: "如當晚投中 THE PIMP／Palazzo 可於東北線順路食飯；若投中 House Party 則直接於大本營叫私廚／海鮮外燴"
+            }
+          ]
+        },
         {
           id: "d3_corridor",
           dayNum: 3,
-          time: "19:30 → 04:00",
-          title: "順路走廊決策（三選一投票 · 十虎齊腳）",
+          time: "21:00 → 04:00",
+          title: "終極夜主場決策（六選一投票 · 十虎齊腳）",
           icon: "saloon",
           type: "poll",
           mode: "single",
-          subtitle: "Alco 1/13 中午正式會合！3 條完整順路走廊，10 人一齊鎖定終極夜動線",
+          subtitle: "Alco 1/13 中午正式會合！6 大方案任投：大場／電音／24 巷 Clubbing／再戰 Palazzo／豪宅 House Party",
           options: [
+            {
+              id: "d3_cor_24club",
+              name: "走廊 D（24 BLVD 周邊 Clubbing）：Upper House (2/F) ＋ BACCARAT",
+              tag: "食完 24 BLVD 零車程直落",
+              isRecommended: true,
+              rating: "4.6",
+              hours: "21:30–02:00+",
+              phone: "080 979 9958（BACCARAT）",
+              address: "2/F 24 BLVD & 88 Sukhumvit Soi 24, Khlong Toei, Bangkok",
+              mapUrl: "https://maps.google.com/?q=Upper+House+24+BLVD+Sukhumvit+24+Bangkok",
+              budgetThb: [2500, 6000],
+              budgetUnit: "人均 VIP 檯／開瓶",
+              bestTime: "22:00–02:00（Upper House 午夜最旺，食完 24 BLVD 步行 0–1 分鐘直落）",
+              trafficTip: "100% 零塞車！Upper House 就在 24 BLVD 樓上 2/F，旁邊步行 1 分鐘即達 BACCARAT 及 GOT，散場回 Thonglor 僅 8 分鐘",
+              features: "Upper House（4.6 分）主打高質 Hip-Hop / R&B / House 紅調精品夜店；隔籬 BACCARAT（4.4 分）係 Phrom Phong 頂級型格俱樂部，靚女與潮人密度極高",
+              mustTry: "Upper House 開瓶套組（單瓶 THB 1,900／約 HK$437 起；VIP 檯套餐 THB 16,500／約 HK$3,795 起，10 人分極抵玩）或轉場 BACCARAT 繼續開檯",
+              revolverScores: [
+                { label: "服務", score: 4 },
+                { label: "硬件", score: 5 },
+                { label: "性價比", score: 4 },
+                { label: "順路度", score: 5 },
+                { label: "氣氛", score: 5 }
+              ],
+              reviewSummary: "同 24 BLVD 晚餐完美零距離接軌！2 樓 Upper House 燈光音樂極具都會質感，行多兩步仲有 BACCARAT 同 GOT 掃場，10 人開 VIP 檯分帳抵玩又唔使長途搭車。"
+            },
+            {
+              id: "d3_cor_palazzo",
+              name: "Palazzo Club（東北大場再戰 · Alco 首戰必體驗）",
+              tag: "4.8 分主場 · 開到 02:00",
+              rating: "4.8",
+              hours: "20:00–02:00",
+              phone: "081 991 6597",
+              address: "18, 15 Prasert-Manukit Rd, Nawamin, Bueng Kum, Bangkok 10240",
+              mapUrl: "https://maps.google.com/maps?cid=10440065088360945263",
+              budgetThb: [5000, 15000],
+              budgetUnit: "人均預算",
+              bestTime: "21:30–01:00（Live Band 與本地歌手駐唱高峰，適合帶 1/13 加入嘅 Alco 一齊體驗）",
+              trafficTip: "20:30 後經 Chalong Rat 高速公路直上東北面；10 人強烈建議包車待機至 02:00 接返大本營",
+              features: "大舞台 Live Band＋大螢幕 VIP KTV 包廂＋DARTSLIVE2 飛鏢機，Day 1 玩得過癮或想帶 Alco 朝聖首選",
+              mustTry: "10 人大 VIP 包廂威士忌開瓶套餐（落單前講清開瓶價與入房人數，每轉核單）",
+              revolverScores: [
+                { label: "服務", score: 5 },
+                { label: "硬件", score: 5 },
+                { label: "性價比", score: 4 },
+                { label: "順路度", score: 3 },
+                { label: "氣氛", score: 5 }
+              ],
+              reviewSummary: "曼谷北面新派旗艦大場，金色燈幕主舞台配 Live Band 現場感炸裂，VIP 房大螢幕 KTV 連飛鏢機齊全。帶 1/13 先到步嘅 Alco 一齊十虎齊腳開大房最夠氣勢。"
+            },
+            {
+              id: "d3_cor_houseparty",
+              name: "Thonglor 大本營 House Party（十虎齊腳豪宅終極夜）",
+              tag: "零塞車 · 10 人包場狂歡",
+              rating: "HQ",
+              hours: "20:00–無時限",
+              phone: "大本營自訂外燴／DJ",
+              address: "Thonglor 9 獨立房泳池＋KTV＋桌球 Party House",
+              mapUrl: "https://maps.google.com/?q=Thonglor+Bangkok",
+              budgetThb: [1500, 4000],
+              budgetUnit: "人均（酒水＋外燴／DJ 分攤）",
+              bestTime: "20:00–深夜（食完 24 BLVD 返大本營續攤，或者全日直接喺屋企開 Party）",
+              trafficTip: "零塞車、零散場煩惱！飲大咗行兩步直接返自己獨立房瞓，最啱 10 人齊腳最後一晚盡興吹水",
+              features: "私人泳池夜間派對＋10 人美式桌球大賽＋獨立隔音 KTV 任唱，可加購私廚海鮮 BBQ、駐場調酒師或 DJ（23:00 配合宵禁收細聲量）",
+              mustTry: "自購免稅威士忌／香檳＋泰式燒烤海鮮到會＋10 人桌球終極彩池淘汰賽",
+              revolverScores: [
+                { label: "服務", score: 4 },
+                { label: "硬件", score: 5 },
+                { label: "性價比", score: 5 },
+                { label: "順路度", score: 5 },
+                { label: "氣氛", score: 5 }
+              ],
+              reviewSummary: "十虎齊腳最後一晚返大本營自己主場最自由！泳池、桌球、KTV 一應俱全，酒水自己買平過出面大場幾倍，唔使趕關門亦唔怕塞車，飲到幾夜都零壓力。"
+            },
             {
               id: "d3_cor_a",
               name: "走廊 A（東北大場終極夜）：Pracha Uthit 晚餐 → THE PIMP CLUB BANGKOK",
@@ -468,8 +586,8 @@ window.TRIP_DATA = {
               mapUrl: "https://maps.google.com/maps?cid=12200658260674221740",
               budgetThb: [2500, 6000],
               budgetUnit: "人均 VIP 檯分帳",
-              bestTime: "19:30 Thonglor 晚餐 → 22:30–03:30 Spaceplus Bangkok (RCA) 電音高峰",
-              trafficTip: "22:30 後 Phetchaburi 路路面暢通，由 Thonglor 順路北上 RCA 僅約 10 分鐘車程（已移除永久結業嘅 Status Thonglor）",
+              bestTime: "19:30 Thonglor / 24 BLVD 晚餐 → 22:30–03:30 Spaceplus Bangkok (RCA) 電音高峰",
+              trafficTip: "22:30 後 Phetchaburi 路路面暢通，由 Thonglor／Phrom Phong 順路北上 RCA 僅約 10–15 分鐘車程（已移除永久結業嘅 Status Thonglor）",
               features: "DJ Mag 百大級電音 Superclub：太空科幻主廳、L-Acoustics 頂尖音響、360 度燈光及超大型 VIP KTV 派對房",
               mustTry: "提前預約主廳前排 VIP 檯威士忌／香檳開瓶套組，亦設獨立 20–30 人大型 KTV 房",
               revolverScores: [
@@ -492,7 +610,7 @@ window.TRIP_DATA = {
               budgetThb: [1500, 4000],
               budgetUnit: "人均預算",
               bestTime: "21:00–01:00（霓虹燈全亮、場內氣氛最高漲時段）",
-              trafficTip: "由 Thonglor 搭 BTS 直出 Nana／Asok，再步行或搭 BTS 一站往返 Soi 11、Nana Plaza 及 Soi Cowboy，徹底避開 Sukhumvit 路面死塞",
+              trafficTip: "由 Thonglor／Phrom Phong 搭 BTS 直出 Nana／Asok，再步行或搭 BTS 一站往返 Soi 11、Nana Plaza 及 Soi Cowboy，徹底避開 Sukhumvit 路面死塞",
               features: "Sukhumvit Soi 11 國際餐酒館微醺＋曼谷最具代表性三層霓虹 Nana Plaza 與 Soi Cowboy 步行街",
               mustTry: "Soi 11 高空酒吧／泰西融合晚餐墊胃，再輕鬆掃場經典 Go-Go Bar 暢飲",
               revolverScores: [
@@ -514,12 +632,12 @@ window.TRIP_DATA = {
           icon: "horseshoe",
           type: "transport",
           mode: "single",
-          subtitle: "留空自選｜走廊 A 強烈建議包車待機；走廊 B 適用兩至三架 Grab；走廊 C 建議 BTS＋步行",
+          subtitle: "留空自選｜去 THE PIMP / Palazzo 建議包車待機；去 24 BLVD / RCA 適用 Grab 或 BTS",
           options: [
             {
               id: "d3_tr_van",
               name: "10 座包車待機（或 13 座大 Van）",
-              tag: "走廊 A 必備",
+              tag: "PIMP / Palazzo 必備",
               budgetThb: [3800, 5000],
               budgetUnit: "全晚待機參考",
               desc: "10 人直上東北面＋待機至 03:00 安全接返大本營"
@@ -527,18 +645,18 @@ window.TRIP_DATA = {
             {
               id: "d3_tr_grab",
               name: "兩至三架 Grab",
-              tag: "走廊 B 適用",
+              tag: "24 BLVD / RCA 適用",
               budgetThb: [800, 1400],
               budgetUnit: "來回總計參考",
-              desc: "Thonglor 去 RCA Spaceplus 10 分鐘，分車即叫即走"
+              desc: "Thonglor 去 24 BLVD 或 RCA 僅 8–12 分鐘，分車即叫即走"
             },
             {
               id: "d3_tr_bts",
-              name: "BTS＋步行",
-              tag: "走廊 C 零塞車",
+              name: "BTS＋步行（或留守大本營零車費）",
+              tag: "24 巷 / 紅燈區 / House Party",
               budgetThb: [70, 100],
               budgetUnit: "人均來回車費",
-              desc: "Thonglor 站直出 Nana / Asok，無視 Sukhumvit 車龍"
+              desc: "Thonglor 站 1 站即達 Phrom Phong (24 BLVD) 或直出 Asok/Nana，無視塞車"
             }
           ]
         }
