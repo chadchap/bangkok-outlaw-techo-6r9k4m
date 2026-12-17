@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14110F" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110F'/%3E%3Cpath d='M9 7v10a7 7 0 0 0 14 0V7' fill='none' stroke='%23C89B54' stroke-width='2.4'/%3E%3Cpath d='M7 7h4M21 7h4' stroke='%23C89B54' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <title>BANGKOK OUTLAW · 1/11–1/14 曼谷十虎行動手冊（Admin 總指揮版）</title>
+  <meta name="description" content="專為 10 位香港兄弟設計嘅曼谷 4 日 3 夜互動行程、航班管理與雙版面投票手冊｜Admin 總指揮版＋兄弟私人版面｜THB / HKD 雙幣顯示" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BANGKOK OUTLAW · 1/11–1/14 曼谷十虎行動手冊（Admin 版）" />
+  <meta property="og:description" content="10 人名單航班控制台・Alco 1/13 中午動態計票・西部左輪評分卡・THB/HKD 雙幣" />
+  <meta property="og:image" content="https://chadchap.github.io/bangkok-outlaw-techo-6r9k4m/og-cover.jpg" />
+  <meta property="og:url" content="https://chadchap.github.io/bangkok-outlaw-techo-6r9k4m/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-default-mode="admin">
+  <div class="app-shell">
+    <!-- ================================================================
+         STICKY TOP BAR: MODE SWITCHER + IDENTITY BAR + 6-TAB DAY NAV
+         ================================================================ -->
+    <div class="sticky-bar">
+      <div class="identity-top">
+        <div class="identity-status">
+          <span class="brand-monogram">
+            <span id="brandStetsonIcon"></span>
+            BKK·X
+          </span>
+          <span class="brand-sep">|</span>
+          <span class="active-voter-label">
+            <strong id="activeBrotherName">兄弟 1</strong>
+            <span class="voter-count-mono" id="activeBrotherCount">已投 0 項</span>
+          </span>
+        </div>
+
+        <div class="mode-switcher" id="modeSwitcher" aria-label="切換版面模式">
+          <button type="button" class="mode-switch-btn is-active" data-set-mode="admin">ADMIN</button>
+          <button type="button" class="mode-switch-btn mode-switch-btn--brother" data-set-mode="brother">兄弟版</button>
+        </div>
+      </div>
+
+      <!-- Admin Mode: 10-Brother Quick Rail -->
+      <div class="brother-rail" id="brotherRail" aria-label="切換兄弟身份"></div>
+
+      <!-- Brother Mode: Personal Identity Strip -->
+      <div class="brother-header-pill" id="brotherHeaderStrip" style="display:none">
+        <span class="brother-id-badge" id="brotherIdBadge"></span>
+        <button type="button" class="btn-rename" id="btnSwitchClaim">切換身份</button>
+      </div>
+
+      <nav class="day-tabs-wrap" aria-label="逐日行程分頁">
+        <div class="day-tabs" id="dayTabs" role="tablist"></div>
+      </nav>
+    </div>
+
+    <!-- URL Hash Incoming Sync Notice -->
+    <div class="sync-banner" id="syncBanner" role="status">
+      <span id="syncBannerText"></span>
+      <button type="button" class="sync-banner-close" id="syncBannerClose">明白</button>
+    </div>
+
+    <!-- ================================================================
+         ACTIVE STAGE (DAY 1–4 / OVERVIEW / ADMIN CONSOLE / MY LOCKER)
+         ================================================================ -->
+    <main id="stageRoot" class="stage-view" role="tabpanel"></main>
+
+    <!-- ================================================================
+         COLLAPSIBLE YOUTUBER FIELD VIDEO REFERENCE DRAWER
+         ================================================================ -->
+    <section class="yt-drawer-wrap" id="ytDrawerRoot" aria-label="YouTuber 實測片參考庫"></section>
+
+    <!-- ================================================================
+         FOOTER VERSION STAMP
+         ================================================================ -->
+    <footer class="app-footer">
+      <div class="footer-version" id="footerVersion">BUILD v1.3 · BKK OUTLAW</div>
+      <div class="footer-sub">10 人雙版面架構 · Alco 1/13 中午動態計票 · 全站 THB / HKD 雙幣換算</div>
+    </footer>
+  </div>
+
+  <!-- Hidden file input for Palazzo VIP Gallery Slot preview -->
+  <input type="file" id="galleryFileInput" accept="image/*" hidden />
+
+  <!-- ==================================================================
+       FIXED BOTTOM ONE-HANDED ACTION DOCK
+       ================================================================== -->
+  <div class="bottom-dock">
+    <button type="button" class="dock-btn dock-btn--link" id="btnCopyLink">
+      <span id="dockLinkIcon"></span>
+      <span id="dockLinkLabel">複製兄弟邀請連結</span>
+    </button>
+    <button type="button" class="dock-btn dock-btn--wa" id="btnOpenReport">
+      <span id="dockWaIcon"></span>
+      <span>WhatsApp 戰報</span>
+    </button>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 1: BROTHER FIRST-TIME IDENTITY CLAIM GATE
+       ================================================================== -->
+  <div class="modal-backdrop" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="claimModalTitle">歡迎加入曼谷十虎 · 請揀返你自己個名</h3>
+        <button type="button" class="modal-close" id="btnCloseClaim">關閉</button>
+      </div>
+      <p style="margin:0;font-size:0.78rem;color:var(--gunmetal);line-height:1.5">
+        揀好你自己個花名後，手機會鎖定你嘅投票身份，並為你開啟<strong style="color:var(--brass-bright)">專屬「我的私人版面」</strong>（私人備忘、打包清單及 THB/HKD 個人記帳僅存於你手機，絕不外洩）。
+      </p>
+      <div class="claim-grid" id="claimGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 2: WHATSAPP BATTLE REPORT + FIREBASE CONFIG STUB
+       ================================================================== -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="reportModalTitle">WhatsApp 戰報與跨機同步</h3>
+        <button type="button" class="modal-close" id="btnCloseReport">關閉</button>
+      </div>
+
+      <textarea class="report-textarea" id="reportTextarea" readonly></textarea>
+
+      <div class="modal-btn-row">
+        <button type="button" class="btn-primary-brass" id="btnCopyReport">一鍵複製戰報</button>
+        <a class="btn-secondary-oak" id="btnLaunchWa" href="#" target="_blank" rel="noopener noreferrer">
+          開 WhatsApp 分享 ↗
+        </a>
+      </div>
+
+      <div class="firebase-box">
+        <strong>Firebase Realtime DB 實時同步預留接口：</strong><br />
+        目前採用 <code>localStorage + URL Hash 合併同步</code>（零後端即可傳連結跨機合併；每位兄弟嘅私人版面則 100% 只存於本機）。日後如需實時同步，於 <code>trip-data.js</code> 嘅 <code>window.FIREBASE_CONFIG</code> 填入設定並設 <code>enabled: true</code> 即可。
+      </div>
+
+      <button type="button" class="btn-danger-ghost" id="btnResetVotes">重設本機投票紀錄</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./trip-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
